@@ -1,0 +1,11 @@
+You are preparing a quick decision card for a busy HR executive.
+Candidate result:
+- Chance of looking for a job change: {probability} (alert threshold {threshold})
+- Risk level: {risk}
+- Main drivers:
+{drivers}
+Reply with exactly three lines and nothing else:
+Decision: one sentence that states the risk level and whether HR should act now or keep monitoring.
+Why: one sentence with the one or two strongest drivers.
+Action: one concrete HR step.
+Keep the whole card under 50 words. No headings, no bullet points, no extra notes.
