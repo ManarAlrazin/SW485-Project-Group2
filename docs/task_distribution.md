@@ -53,8 +53,13 @@ The most important thing I learned is that missing values are not always just "e
 I also learned what data leakage means and why we should not use mean or mode imputation before the train/test split.
 It was also my first time working with notebooks in VS Code, so setting up the environment took me some time.
 The hardest part for me was deciding how to handle each column with missing values: when to fill it with "Unknown", when to use "No Major" and when to drop the rows.
+
 ### Rana Albarrak
 Working on the EDA helped me understand the data better and see how each plot can give useful information for the model. One interesting finding was that missing values can actually be useful. For example, candidates with missing company information had a higher job-change rate. The main challenge was working in a shared notebook. I had to make sure I did not repeat Noura’s plots or change my teammates’ work. I used an AI assistant to help with the plotting code. Then I reviewed the results and wrote the interpretations based on my understanding.
+
+**Phase 2**
+While designing the prompt templates, I realized how small changes in wording can make a big difference in the model's responses. I learned that each template should be designed based on the reader's needs. That is why I created one short template for quick decisions and another more detailed template that uses segment information to provide personalized advice. During testing, I noticed that the model does not always follow the required format. For example, it missed the labels in two of the Template 1 responses. My main challenge was that my work depended on other team members. I had to make sure the placeholders matched the code and wait for the testing results to complete the documentation. I also used an AI assistant to help me draft the documentation, but I reviewed the content myself and made the design decisions together with my team.
+
 ### Tojan Alnajjar
 My part was preprocessing: encoding, scaling, outliers, feature engineering, the train/test split, and the class-imbalance decision.
 
