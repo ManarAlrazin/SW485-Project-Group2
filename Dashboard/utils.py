@@ -63,8 +63,8 @@ def load_artifacts():
 
     models = {"Logistic Regression": {"model": joblib.load(MODELS_DIR / "model1_logistic_regression.joblib"),
                                       "threshold": 0.50}}
-    for p in sorted(MODELS_DIR.glob("*.joblib")):
-        if "xgb" in p.name.lower() or "xgboost" in p.name.lower():
+    for p in sorted(list(MODELS_DIR.glob("*.joblib")) + list(MODELS_DIR.glob("*.pkl"))):
+        if "xgb" in p.name.lower():
             models["XGBoost"] = {"model": joblib.load(p), "threshold": XGB_THRESHOLD}
 
     return {"pre": pre, "feats": feats, "train": train, "test": test, "full": full, "raw": raw,
