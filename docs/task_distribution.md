@@ -54,6 +54,13 @@ I also learned what data leakage means and why we should not use mean or mode im
 It was also my first time working with notebooks in VS Code, so setting up the environment took me some time.
 The hardest part for me was deciding how to handle each column with missing values: when to fill it with "Unknown", when to use "No Major" and when to drop the rows.
 
+**Phase 2**
+My part was the cluster visualizations, the cluster profiles and the Challenges & Limitations section.
+The most important thing I learned is that the clusters only become useful when we describe them: the same five groups had job-change rates from 14.3% to 50.4%, even though the target was never used to build them.
+I also learned to be careful with names: a name like "not yet employed" is our reading of the averages, so I checked every name against the data and wrote down where it does not fit everyone.
+The hardest part was explaining weak results honestly, because the Silhouette was only 0.138 and the clusters overlap, so I wrote this as a limitation instead of hiding it.
+I used Claude Code (an AI assistant) to help write the plotting and profile code and to draft the markdown text, and I reviewed the charts, checked the numbers against the notebook outputs, and made sure the cluster labels did not change.
+
 ### Rana Albarrak
 Working on the EDA helped me understand the data better and see how each plot can give useful information for the model. One interesting finding was that missing values can actually be useful. For example, candidates with missing company information had a higher job-change rate. The main challenge was working in a shared notebook. I had to make sure I did not repeat Noura’s plots or change my teammates’ work. I used an AI assistant to help with the plotting code. Then I reviewed the results and wrote the interpretations based on my understanding.
 

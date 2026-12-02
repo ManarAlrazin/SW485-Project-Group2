@@ -1,0 +1,64 @@
+CLUSTER PROFILES - K-Means segmentation (k = 5)
+SWE485 Group 2 - Phase 2, Unsupervised Learning (Section 5 of Phase2_Unsupervised_Learning.ipynb)
+Prepared by: Noura Alaqeel
+
+Data: 18,645 candidates, labels in Dataset/clustered_data.csv (column cluster_kmeans).
+The target (looking for a new job) was NOT used to build the clusters. It is used only to
+describe each cluster after clustering. Overall job-change rate: 24.6%.
+Quality: Silhouette 0.138, Davies-Bouldin 1.97 -> the clusters overlap; treat them as guides, not sharp groups.
+
+------------------------------------------------------------------------------------------
+Cluster 0 - Established at large firms
+  Size:            3,061 candidates (16.4%)
+  Key traits:      11.7 years of experience on average; 62% at companies with 10,000+ employees;
+                   84% Pvt Ltd; 84% with relevant experience; mostly STEM graduates (62% Graduate,
+                   31% Masters); none has fully missing company information.
+  Job-change rate: 15.9% (below the 24.6% average, 0.6x)
+  HR advice:       Low risk. Keep the normal career path and internal moves. No special retention budget.
+
+Cluster 1 - Early-career, not yet employed
+  Size:            3,030 candidates (16.3%)
+  Key traits:      4.7 years of experience on average; 53% High School; 64% No Major;
+                   49% full-time students; 76% without relevant experience; 72% with no company
+                   information; 43% have never changed job ("never").
+  Job-change rate: 30.1% (above average, 1.2x)
+  HR advice:       Mostly job seekers, not employees about to leave. Treat as a hiring pipeline
+                   (internships, graduate programmes, training-to-hire). If hired: mentoring and a
+                   clear first-year plan.
+  Note:            Missing company information does not prove unemployment; the name is our best reading.
+
+Cluster 2 - Senior, long-tenure
+  Size:            3,464 candidates (18.6%)
+  Key traits:      16.5 years of experience on average (45% more than 20 years); 75% with more than
+                   4 years since their last job change; 86% with relevant experience.
+  Job-change rate: 16.9% (below average, 0.7x)
+  HR advice:       Low risk. Recognition, senior or mentor roles, knowledge transfer. Check engagement
+                   now and then (risk of losing motivation over time).
+
+Cluster 3 - Stable mid-career core
+  Size:            5,450 candidates (29.2%) - the largest cluster
+  Key traits:      11.4 years of experience on average; highest city development index (0.896);
+                   mid-size companies (50 to 500 employees); 86% with relevant experience;
+                   most changed job 1 to 2 years ago.
+  Job-change rate: 14.3% (lowest, 0.6x)
+  HR advice:       Lowest risk, the retained base. Keep the standard engagement programme and use
+                   this group as the benchmark for the others.
+
+Cluster 4 - Low-development-city candidates
+  Size:            3,640 candidates (19.5%)
+  Key traits:      City development index 0.639 (other clusters 0.85 to 0.90); 5.5 years of
+                   experience on average; 70% with relevant experience; 30% full-time students;
+                   30% with no company information.
+  Job-change rate: 50.4% (highest, about 2x the average)
+  HR advice:       Highest risk. Targeted retention: remote or hybrid work, relocation support, a clear
+                   growth path and a salary review. Flag this group in the dashboard.
+                   Do not judge one person only by their city (fairness).
+
+------------------------------------------------------------------------------------------
+HOW THE CLUSTERS ARE USED IN THE SYSTEM (see Section 6, Integration Strategy)
+- The dashboard shows each candidate's cluster name and its job-change rate next to the model's
+  probability, and the Generative AI briefing uses the cluster name and rate to explain the
+  candidate relative to a group.
+- The "HR advice" above becomes the suggested action, and cluster 4 is shown as the highest-risk KPI.
+- The cluster is NOT added as a feature of the prediction model: it gave almost no gain
+  (test ROC-AUC 0.7865 -> 0.7869), so it is used to explain and act on predictions, not to improve them.

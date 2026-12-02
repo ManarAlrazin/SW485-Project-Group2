@@ -1,0 +1,6 @@
+cluster,Name,Candidates,Share (%),Mean city_development_index,Mean training_hours,Mean experience (years),Most common experience,Most common education_level,Most common company_size,Most common company_type,Most common relevent_experience,Most common enrolled_university,Most common last_new_job,Job-change rate (%),vs overall 24.6%
+0,Established at large firms,3061,16.4,0.861,64.5,11.7,>20 (20%),Graduate (62%),10000+ (62%),Pvt Ltd (84%),Has relevent experience (84%),no_enrollment (83%),1 (42%),15.9,-8.8 pts (0.6x)
+1,"Early-career, not yet employed",3030,16.3,0.852,65.1,4.7,3 (15%),High School (53%),Unknown (79%),Unknown (75%),No relevent experience (76%),Full time course (49%),1 (43%),30.1,+5.5 pts (1.2x)
+2,"Senior, long-tenure",3464,18.6,0.88,66.1,16.5,>20 (45%),Graduate (62%),Unknown (26%),Pvt Ltd (60%),Has relevent experience (86%),no_enrollment (90%),>4 (75%),16.9,-7.7 pts (0.7x)
+3,Stable mid-career core,5450,29.2,0.896,66.5,11.4,>20 (18%),Graduate (65%),50-99 (26%),Pvt Ltd (50%),Has relevent experience (86%),no_enrollment (84%),1 (62%),14.3,-10.4 pts (0.6x)
+4,Low-development-city candidates,3640,19.5,0.639,64.9,5.5,3 (13%),Graduate (75%),Unknown (34%),Pvt Ltd (48%),Has relevent experience (70%),no_enrollment (58%),1 (56%),50.4,+25.7 pts (2.0x)
