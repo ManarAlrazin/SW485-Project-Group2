@@ -15,6 +15,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# production prompt chosen in Section 6 of Phase2_Generative_AI.ipynb
+PROMPT_FILE = ROOT / "Generative_AI" / "prompts" / "T2_segment_advisor.txt"
 
 
 def template_briefing(ctx: dict) -> str:
@@ -62,8 +64,12 @@ def generate_briefing(ctx: dict, use_ai: bool = True):
     except Exception as err:  # package missing (e.g. groq not installed)
         return fallback, f"Template (GenAI module unavailable: {type(err).__name__})"
 
-    text = build_briefing(ctx)
+    try:
+        template = PROMPT_FILE.read_text(encoding="utf-8")
+    except OSError:
+        return fallback, f"Template (prompt file not found: {PROMPT_FILE.name})"
+    text = build_briefing(ctx, template=template)
     if is_error(text):
         reason = text.split(":", 1)[-1].strip()
         return fallback, f"Template (AI call not available: {reason[:140]})"
-    return text, f"Generative AI ({MODEL_NAME} on {PROVIDER})"
+    return text, f"Generative AI ({MODEL_NAME} on {PROVIDER}, prompt T2 Segment Advisor)"

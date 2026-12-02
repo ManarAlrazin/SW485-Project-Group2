@@ -32,8 +32,7 @@ UNIVERSITY = ["no_enrollment", "Full time course", "Part time course", "Unknown"
 MAJORS = ["STEM", "Business Degree", "Humanities", "Arts", "Other", "No Major", "Unknown"]
 COMPANY_TYPES = ["Pvt Ltd", "Funded Startup", "Early Stage Startup", "Public Sector", "NGO", "Other", "Unknown"]
 
-# PROVISIONAL names taken from the cluster statistics in Dataset/clustered_data.csv.
-# Replace them with the names in Unsupervised_Learning/cluster_profiles.txt once that file exists.
+# Names from Unsupervised_Learning/cluster_profiles.txt (Section 5 of the unsupervised notebook).
 # Key = cluster id, value = short executive name. Missing ids fall back to "Segment <id>".
 CLUSTER_NAMES = {
     0: "Established at large firms",
@@ -65,7 +64,8 @@ def load_artifacts():
                                       "threshold": 0.50}}
     for p in sorted(list(MODELS_DIR.glob("*.joblib")) + list(MODELS_DIR.glob("*.pkl"))):
         if "xgb" in p.name.lower():
-            models["XGBoost"] = {"model": joblib.load(p), "threshold": XGB_THRESHOLD}
+            # listed first so it is the default: it is the model chosen for the final system
+            models = {"XGBoost": {"model": joblib.load(p), "threshold": XGB_THRESHOLD}, **models}
 
     return {"pre": pre, "feats": feats, "train": train, "test": test, "full": full, "raw": raw,
             "kmeans": kmeans, "pca": pca, "models": models}

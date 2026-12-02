@@ -46,25 +46,35 @@ HR leaders in organizations that train data scientists lack an early, data-drive
 | Challenges | Missing values, class imbalance, high-cardinality `city`, ordinal-like text fields (`experience`, `last_new_job`, `company_size`) |
 | License | CC0: Public Domain (see `Dataset/dataset_info.txt`) |
 
-## 5. Repository Structure (After Phase 1)
+## 5. Repository Structure (After Phase 2)
 
 ```
 SW485-Project-Group2/
 ├── README.md
+├── requirements.txt
+├── .gitignore                         # keeps .env (API keys) out of the repository
 ├── Phase1_Data_Exploration.ipynb
 ├── Phase1_Supervised_Learning.ipynb
-├── Dataset/
-│   ├── raw_kaggle_data.csv
-│   ├── preprocessed_data.csv
-│   └── dataset_info.txt
+├── Phase2_Unsupervised_Learning.ipynb
+├── Dataset/                           # raw, cleaned, preprocessed and clustered data, dataset_info.txt
 ├── Supervised_Learning/
-│   ├── models/               # saved model files (optional)
-│   ├── evaluation_results/   # confusion matrices, metrics
-│   └── plots/                # saved visualizations
-└── docs/                     # task distribution, meeting notes, references
+│   ├── models/                        # preprocessor, Logistic Regression, XGBoost
+│   ├── evaluation_results/            # metrics and predictions
+│   └── plots/                         # saved visualizations
+├── Unsupervised_Learning/
+│   ├── clustering_results/            # evaluation outputs and plots
+│   └── cluster_profiles.txt
+├── Generative_AI/
+│   ├── Phase2_Generative_AI.ipynb
+│   ├── briefing.py                    # builds the executive briefing
+│   ├── api_config_template.py         # API setup (no keys)
+│   ├── prompts/                       # saved prompt templates
+│   ├── example_outputs/               # sample AI responses
+│   ├── test_results/
+│   └── docs/prompt_design_rationale.md
+├── Dashboard/                         # Streamlit executive dashboard
+└── docs/                              # task distribution and references
 ```
-
-Phase 2 will add `Unsupervised_Learning/`, `Generative_AI/`, `Dataset/clustered_data.csv`, and the dashboard link.
 
 ## 6. Project Roadmap
 
@@ -81,7 +91,7 @@ cd SW485-Project-Group2
 pip install -r requirements.txt
 jupyter notebook
 ```
-Run in order: `Phase1_Data_Exploration.ipynb` → `Phase1_Supervised_Learning.ipynb`.
+Run in order: `Phase1_Data_Exploration.ipynb` → `Phase1_Supervised_Learning.ipynb` → `Phase2_Unsupervised_Learning.ipynb` → `Generative_AI/Phase2_Generative_AI.ipynb`. To start the dashboard see Section 9.
 
 ## 8. Use of Assistive Tools
 
@@ -98,7 +108,7 @@ An executive dashboard (Streamlit) that shows, for a candidate profile chosen by
 - **Segments:** the K-Means candidate segments (PCA view, size, job-change rate) and where the candidate falls.
 - **Scenario analysis:** sliders to see how the risk changes when training hours, experience, city development index or time since the last job change change.
 - **Executive KPIs:** observed job-change rate, highest-risk segment, ROC-AUC, recall and precision at the chosen threshold.
-- **AI briefing:** a Generative AI explanation panel (`Dashboard/genai_panel.py` is the connection point to the Generative AI module).
+- **AI briefing:** on request, a Generative AI explanation written with the selected prompt template `T2_segment_advisor` (`Generative_AI/briefing.py`). Without an API key a rule-based template briefing is shown instead.
 
 Run it locally from the repository root:
 
@@ -107,4 +117,11 @@ pip install -r requirements.txt
 streamlit run Dashboard/app.py
 ```
 
-The dashboard uses the Phase 1 preprocessor and models in `Supervised_Learning/models/`. When a file with `xgboost` in its name is present there, it appears in the model selector with the team's 0.32 decision threshold.
+The dashboard uses the Phase 1 preprocessor and models in `Supervised_Learning/models/`. XGBoost (decision threshold 0.32) is the default model, and Logistic Regression can be selected for comparison. Segment names follow `Unsupervised_Learning/cluster_profiles.txt`.
+
+### API key for the AI briefing
+
+The key is never committed.
+
+- **Local:** create a `.env` file in the repository root with `GROQ_API_KEY=<your key>`.
+- **Streamlit Community Cloud:** deploy `Dashboard/app.py` from this repository and add `GROQ_API_KEY = "<your key>"` in the app's **Secrets**.
