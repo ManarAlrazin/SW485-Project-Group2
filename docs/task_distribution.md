@@ -77,6 +77,14 @@ Another thing I learned is why SMOTE should not be applied to the saved training
 The hardest part was handling “Unknown” in the ordinal columns (company_size and education_level), because Unknown has no place on an ordered scale. I solved it with a median fill from the training set plus separate flag columns. I also had to coordinate with my teammates so Munira, Ghala and Fatimah could use the same train and test files.
 
 I used an AI assistant to help write and explain the preprocessing code. I then ran it, checked the outputs, and wrote this reflection based on my own understanding of the steps.
+
+**Phase 2**
+My part was the executive dashboard, the Integration Strategy section, the README update and the final review.
+The most important thing I learned is that a dashboard depends on everyone's files being consistent: the same features, the same threshold, the same segment names and the selected prompt template. In the final check the dashboard was still using the draft prompt instead of the selected one, and it had to be fixed.
+I also learned that adding the cluster as a model feature gave almost no gain (ROC-AUC 0.7865 to 0.7869), so the clusters are more useful for explaining predictions than for improving them.
+The hardest part was building the dashboard while some files were not ready yet.
+I used an AI assistant to write most of the dashboard code and to draft the Integration Strategy section.
+
 ### Munira Algayth
 I built the Logistic Regression model, covering its rationale, tuning, evaluation, feature importance, and error analysis. My main takeaway was learning to handle class imbalance properly — using balanced class weights and judging the model on precision, recall, F1, and ROC-AUC instead of misleading accuracy. I also learned to interpret the model by turning coefficients into odds ratios to explain what actually drives job change. A useful challenge was understanding why tuning barely changed my linear model while it improved XGBoost, which taught me that simple, well-conditioned models have little to gain from tuning — and to present that result honestly rather than overstate it.
 ### Ghala Alsanie
