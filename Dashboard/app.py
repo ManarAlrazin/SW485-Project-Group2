@@ -41,8 +41,8 @@ def pretty(feature: str) -> str:
     base = {"city_development_index": "City development index", "experience": "Years of experience",
             "last_new_job": "Years since last job change", "training_hours_log": "Training hours",
             "company_size": "Company size", "education_level": "Education level",
-            "relevent_experience": "Has relevant experience", "company_size_unknown": "Company size unknown",
-            "education_unknown": "Education unknown", "company_info_missing": "No company information"}
+            "relevent_experience": "Has relevant experience", "company_size_unknown": "Company size missing",
+            "education_unknown": "Education level missing", "company_info_missing": "Company information missing"}
     if feature in base:
         return base[feature]
     for prefix in ("gender", "enrolled_university", "major_discipline", "company_type"):
