@@ -88,6 +88,12 @@ I used an AI assistant to write most of the dashboard code and to draft the Inte
 ### Munira Algayth
 I built the Logistic Regression model, covering its rationale, tuning, evaluation, feature importance, and error analysis. My main takeaway was learning to handle class imbalance properly — using balanced class weights and judging the model on precision, recall, F1, and ROC-AUC instead of misleading accuracy. I also learned to interpret the model by turning coefficients into odds ratios to explain what actually drives job change. A useful challenge was understanding why tuning barely changed my linear model while it improved XGBoost, which taught me that simple, well-conditioned models have little to gain from tuning — and to present that result honestly rather than overstate it.
 
+**Phase 2**
+My part was the second clustering algorithm (Hierarchical clustering with the Ward method) and the evaluation that compares it with K-Means.
+I learned that a dendrogram helps to choose the number of clusters, and that I should cut the tree at k = 5 so the two algorithms can be compared fairly. I also learned that two algorithms can find very different groups from the same data: the Adjusted Rand Index between K-Means and Hierarchical was only about 0.38.
+K-Means was better on the internal metrics (Silhouette 0.138 vs 0.109, Davies-Bouldin 1.97 vs 2.24), but the hierarchical clusters showed clear risk levels, from about 9% to 51% job-change rate. So the best algorithm depends on what we need.
+The hardest part was choosing the number of clusters, because there was no sharp elbow and the Silhouette stayed low, so I had to decide using several metrics together.
+
 ### Ghala Alsanie
 I built and tuned the XGBoost Classifier, handling its setup, hyperparameter optimization, evaluation, and visualizations. My main takeaway was seeing how tree-based ensemble models strongly benefit from hyperparameter tuning using GridSearchCV to tune depth and learning rate directly boosted our ROC-AUC to 0.82 and increased Recall to 56.80%. I also learned how to extract and interpret feature importance from gradient boosting to identify the key factors driving employee attrition. Overcoming setup warnings and fine-tuning parameters taught me how non-linear models capture complex relationships that simpler models miss, providing actionable insights for HR retention strategies.
 
@@ -103,3 +109,9 @@ The most important thing I learned is that accuracy is not enough when the data 
 I also learned that the decision threshold can change the result a lot. At 0.5 the two models looked equal, but with a threshold chosen from the training data, XGBoost was clearly better.
 The hardest part for me was understanding the tools and libraries I needed for the comparison. I spent time searching what each library does, like scikit-learn for the metrics and seaborn and matplotlib for the charts. I also had to learn how to show the confusion matrices and the ROC curves of both models side by side.
 My part came after my teammates' parts, so I needed their models to be ready before I could finish the comparison. I was careful to only upload my own files so I would not affect their work.
+
+**Phase 2**
+My part was the Generative AI setup: choosing the model, connecting to the API and keeping the API key safe, writing the code that builds the briefing, and the testing framework.
+We wanted a Llama model, but there was no Llama chat model on our Groq account, so we used `openai/gpt-oss-120b` on Groq. I learned to check what is really available before choosing a model.
+I also learned that an API key must never be saved in the repository. We keep it in a `.env` file on our computers and in the Secrets of the dashboard, and the code does not crash if the key is missing: it shows a clear message instead.
+The hardest part was finding a model that worked on our account, because the Llama names we tried were not available.
