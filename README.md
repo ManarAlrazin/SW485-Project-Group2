@@ -81,7 +81,7 @@ SW485-Project-Group2/
 | Phase | Deadline | Components | Status |
 |-------|----------|-----------|--------|
 | 1 | Oct 22, 2026 | Problem understanding & data exploration; supervised learning | Done |
-| 2 | Dec 3, 2026 | Unsupervised learning; structured prompt engineering & GenAI; interactive executive dashboard | In progress |
+| 2 | Dec 3, 2026 | Unsupervised learning; structured prompt engineering & GenAI; interactive executive dashboard | done |
 
 ## 7. How to Run
 
@@ -99,7 +99,7 @@ We used AI assistants (such as Claude) as support tools during this project, mai
 
 ## 9. Dashboard (Phase 2)
 
-**Live link:** _to be added after deployment_
+**Live link:** https://sw485-group2-hr-dashboard.streamlit.app/
 
 An executive dashboard (Streamlit) that shows, for a candidate profile chosen by the user:
 

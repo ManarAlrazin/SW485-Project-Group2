@@ -61,6 +61,15 @@ def driver_label(feature: str, c: dict) -> str:
              "relevent_experience": "yes" if c["relevent_experience"] else "no"}
     if feature in shown:
         return f"{pretty(feature).replace('Has relevant experience', 'Relevant experience')} = {shown[feature]}"
+    # 0/1 columns: say whether the candidate has the value ("no" means the effect comes from NOT having it)
+    flags = {"company_size_unknown": c["company_size"] == "Unknown",
+             "education_unknown": c["education_level"] == "Unknown",
+             "company_info_missing": c["company_size"] == "Unknown" and c["company_type"] == "Unknown"}
+    if feature in flags:
+        return f"{pretty(feature)} = {'yes' if flags[feature] else 'no'}"
+    for prefix in ("gender", "enrolled_university", "major_discipline", "company_type"):
+        if feature.startswith(prefix + "_"):
+            return f"{pretty(feature)} = {'yes' if str(c[prefix]) == feature[len(prefix) + 1:] else 'no'}"
     return pretty(feature)
 
 
