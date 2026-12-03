@@ -87,8 +87,16 @@ I used an AI assistant to write most of the dashboard code and to draft the Inte
 
 ### Munira Algayth
 I built the Logistic Regression model, covering its rationale, tuning, evaluation, feature importance, and error analysis. My main takeaway was learning to handle class imbalance properly — using balanced class weights and judging the model on precision, recall, F1, and ROC-AUC instead of misleading accuracy. I also learned to interpret the model by turning coefficients into odds ratios to explain what actually drives job change. A useful challenge was understanding why tuning barely changed my linear model while it improved XGBoost, which taught me that simple, well-conditioned models have little to gain from tuning — and to present that result honestly rather than overstate it.
+
 ### Ghala Alsanie
 I built and tuned the XGBoost Classifier, handling its setup, hyperparameter optimization, evaluation, and visualizations. My main takeaway was seeing how tree-based ensemble models strongly benefit from hyperparameter tuning using GridSearchCV to tune depth and learning rate directly boosted our ROC-AUC to 0.82 and increased Recall to 56.80%. I also learned how to extract and interpret feature importance from gradient boosting to identify the key factors driving employee attrition. Overcoming setup warnings and fine-tuning parameters taught me how non-linear models capture complex relationships that simpler models miss, providing actionable insights for HR retention strategies.
+
+**Phase 2**
+
+In Phase 2, my primary responsibility was testing and evaluating the prompt templates (`T1_decision_card` and `T2_segment_advisor`) via the Groq API and completing the quantitative, qualitative, integration, and ethical analyses in Sections 5–8 of the notebook. Building this evaluation directly on top of the Phase 1 XGBoost model (with the `0.32` decision threshold) helped me see how supervised predictive outputs and unsupervised K-Means segments come together to support practical HR decision-making rather than remaining raw statistical numbers.
+
+One key takeaway from running the live tests was realizing that prompt clarity and structural consistency matter just as much as predictive accuracy—for instance, observing how `T2_segment_advisor` consistently maintained its labeled sections and grounded its recommendations in both individual feature drivers and peer-segment baselines without hallucinating unsupported claims. Managing API dependencies, keeping credentials secure via `.env`, and aligning my evaluation findings with my teammates' prompt design and testing framework also strengthened my practical workflow in collaborative ML and GenAI integration.
+
 ### Fatimah Omran
 My part was model evaluation, comparison, conclusion and next steps for Phase 2.
 The most important thing I learned is that accuracy is not enough when the data is imbalanced. XGBoost had higher accuracy, but it missed many of the people who were actually looking for a new job, so recall, F1 and ROC-AUC were more useful for comparing the models.
